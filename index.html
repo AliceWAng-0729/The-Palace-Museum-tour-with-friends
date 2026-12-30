@@ -11,7 +11,7 @@
 header{background:linear-gradient(110deg,#3b1715,#772020);color:#ead9b7;padding:22px max(5vw,20px);border-bottom:3px solid #b18b4d;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand small{display:block;letter-spacing:.25em;color:#c8ad7b;font-size:10px}.brand strong{font-size:24px;letter-spacing:.18em;font-weight:500}.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a{color:#ead9b7;text-decoration:none;font-size:13px}.nav a:hover{color:#fff}
 main{max-width:1440px;margin:auto;background:var(--paper);min-height:100vh}.hero{padding:48px 6vw 25px;text-align:center;background:radial-gradient(ellipse at center,#fff9e9,#eadfc8)}.eyebrow{letter-spacing:.35em;color:var(--red);font-size:12px}.hero h1{font-size:clamp(30px,5vw,54px);font-weight:500;letter-spacing:.16em;margin:12px 0}.hero p{color:var(--muted);line-height:2;margin:0 auto;max-width:720px}.seal-small{display:inline-block;border:1px solid var(--red);color:var(--red);padding:4px 8px;font-size:11px;margin-top:15px}
 .section{padding:34px clamp(18px,5vw,68px)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}.section-head h2{font-size:25px;font-weight:500;margin:0;letter-spacing:.12em}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#a84936}.dot.green{background:#60734e}.dot.gold{background:#b18b4d}
-.map-shell{background:linear-gradient(135deg,#d9c9a7,#eee3c9 42%,#d7c49c);border:1px solid #b89a65;padding:19px;box-shadow:inset 0 0 0 5px #f7efdf,inset 0 0 0 7px #c9ad78,0 12px 30px #4c32142b;position:relative}.map-shell:before,.map-shell:after{content:"❧";position:absolute;color:#a88449;font-size:28px;top:7px;z-index:1}.map-shell:before{left:10px}.map-shell:after{right:10px;transform:scaleX(-1)}.map-note{display:flex;justify-content:space-between;color:#715b3d;font-size:12px;letter-spacing:.12em;margin:0 5px 12px;padding:5px 28px;border-bottom:1px solid #c7b184}.map-scroll{overflow:auto;border:1px solid #c4ae80;background:#e8dfc9;box-shadow:inset 0 0 20px #9a80502b}.map{display:block;width:100%;min-width:680px;height:auto;background:radial-gradient(ellipse at center,#f4ecd9,#e4d7ba)}.map .wall{fill:#a84b3a;stroke:#6f3028;stroke-width:5}.map .yard{fill:#eee4ce;stroke:#b69b6b;stroke-width:2}.map .water{fill:none;stroke:#8eaaa0;stroke-width:9;opacity:.8;stroke-dasharray:2 2}.map .axis{stroke:#b48a45;stroke-width:2.5;stroke-dasharray:5 5}.map .building{cursor:pointer;filter:none;transition:none;animation:none;outline:none}
+.map-shell{background:linear-gradient(135deg,#d9c9a7,#eee3c9 42%,#d7c49c);border:1px solid #b89a65;padding:19px;box-shadow:inset 0 0 0 5px #f7efdf,inset 0 0 0 7px #c9ad78,0 12px 30px #4c32142b;position:relative}.map-shell:before,.map-shell:after{content:"❧";position:absolute;color:#a88449;font-size:28px;top:7px;z-index:1;pointer-events:none}.map-shell:before{left:10px}.map-shell:after{right:10px;transform:scaleX(-1)}.official-map-frame{position:relative;width:min(100%,760px);margin:0 auto;aspect-ratio:582/1024;background:#e8ddc4;border:1px solid #c5ac7b;overflow:hidden}.official-map-image{display:block;width:100%;height:100%;object-fit:fill}.official-hotspots{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.official-hotspots .building{cursor:pointer;outline:none;filter:none;transition:none;animation:none}.official-hotspots .building circle{fill:#8b2e27;fill-opacity:.88;stroke:#f6e8c5;stroke-width:2.5;pointer-events:all}.official-hotspots .building.minor circle{fill:#536b4a}.official-hotspots .building text{font-family:"Noto Serif SC","Songti SC",serif;font-size:12px;fill:#fff8e7;stroke:#5d3528;stroke-width:3px;paint-order:stroke;pointer-events:none}.official-hotspots .building:hover circle,.official-hotspots .building.active circle{fill:#c28d39;stroke:#fff1cf;stroke-width:4}.official-hotspots .building:focus circle{stroke:#f5d477;stroke-width:5}.map-credit{font-size:11px;color:#78684f;text-align:center;margin-top:8px}.map-credit a{color:#8b4b2f}.map-note{display:flex;justify-content:space-between;color:#715b3d;font-size:12px;letter-spacing:.12em;margin:0 5px 12px;padding:5px 28px;border-bottom:1px solid #c7b184}.map-scroll{overflow:auto;border:1px solid #c4ae80;background:#e8dfc9;box-shadow:inset 0 0 20px #9a80502b}.map{display:block;width:100%;min-width:680px;height:auto;background:radial-gradient(ellipse at center,#f4ecd9,#e4d7ba)}.map .wall{fill:#a84b3a;stroke:#6f3028;stroke-width:5}.map .yard{fill:#eee4ce;stroke:#b69b6b;stroke-width:2}.map .water{fill:none;stroke:#8eaaa0;stroke-width:9;opacity:.8;stroke-dasharray:2 2}.map .axis{stroke:#b48a45;stroke-width:2.5;stroke-dasharray:5 5}.map .building{cursor:pointer;filter:none;transition:none;animation:none;outline:none}
 .map .building rect{fill:#96392f;stroke:#64251f;stroke-width:1.8;rx:4;pointer-events:all}
 .map .building text{fill:#fff2d6;font-size:12px;font-weight:600;text-anchor:middle;pointer-events:none;user-select:none}
 .map .building:hover rect{stroke:#b58a45;stroke-width:3}
@@ -30,45 +30,35 @@ footer{padding:30px 6vw;background:#3c1b18;color:#d9c6a1;font-size:12px;line-hei
 <header><div class="brand"><small>THE PALACE MUSEUM · DIGITAL JOURNEY</small><strong>紫禁城漫游</strong></div><nav class="nav"><a href="#map-section">宫城地图</a><a href="#story-section">建筑讲解</a><a href="#food-section">宫墙外的味道</a><a href="#sources">资料来源</a></nav></header>
 <section class="hero"><div class="eyebrow">六百年宫阙 · 一卷人间史</div><h1>走进紫禁城</h1><p>沿着中轴线由南向北，穿过外朝与内廷。点击地图上的宫殿，听一座建筑讲述自己的故事；也在这里，留下你与故宫相遇的片刻。</p><span class="seal-small">南进 · 北出 · 由午门入</span></section>
 <section class="section" id="map-section"><div class="section-head"><div><h2>宫城平面 · 建筑寻踪</h2><p>示意地图按故宫南北中轴与东西分区绘制；建筑热点为探索入口，非测绘比例图。</p></div><div class="legend"><span><i class="dot"></i>主要建筑</span><span><i class="dot green"></i>宫苑/次要建筑</span><span><i class="dot gold"></i>当前选中</span></div></div>
-<div class="map-shell"><div class="map-note"><span>北 ↑ 神武门方向</span><span>紫禁城 · 上北下南</span></div><div class="map-scroll">
-<svg class="map" viewBox="0 0 760 1120" role="img" aria-label="故宫南北中轴线及东西宫区交互示意地图">
-<rect x="95" y="35" width="570" height="1035" class="wall"/><rect x="111" y="51" width="538" height="1003" class="yard"/>
-<path d="M111 275 H649 M111 635 H649" stroke="#c6b38d" stroke-width="2" stroke-dasharray="4 5"/>
-<path d="M111 65 H649 V1050 H111 Z" class="water"/>
-<path d="M380 70 V1050" class="axis"/>
-<text x="380" y="25" text-anchor="middle" class="zone-label">神武门 · 北</text>
-<text x="380" y="1098" text-anchor="middle" class="zone-label">午门 · 南</text>
-<text x="175" y="92" class="zone-label">西六宫</text><text x="520" y="92" class="zone-label">东六宫</text>
-<text x="380" y="298" text-anchor="middle" class="zone-label">内廷 · 后寝</text><text x="380" y="685" text-anchor="middle" class="zone-label">外朝 · 前朝</text>
-<rect x="345" y="48" width="70" height="22" class="gate"/><text x="380" y="63" class="gate-label">神武门</text>
-<rect x="345" y="1030" width="70" height="25" class="gate"/><text x="380" y="1047" class="gate-label">午门</text>
-<rect x="90" y="535" width="22" height="65" class="gate"/><text x="78" y="570" class="gate-label" transform="rotate(-90 78 570)">西华门</text>
-<rect x="648" y="535" width="22" height="65" class="gate"/><text x="688" y="570" class="gate-label" transform="rotate(90 688 570)">东华门</text>
-<g class="building minor" data-id="imperial-garden" role="button" tabindex="0" aria-label="查看御花园讲解"><rect x="330" y="95" width="100" height="38"/><text x="380" y="119">御花园</text></g>
-<g class="building" data-id="kunning" role="button" tabindex="0" aria-label="查看坤宁宫讲解"><rect x="333" y="160" width="94" height="35"/><text x="380" y="182">坤宁宫</text></g>
-<g class="building" data-id="jiaotai" role="button" tabindex="0" aria-label="查看交泰殿讲解"><rect x="337" y="207" width="86" height="34"/><text x="380" y="229">交泰殿</text></g>
-<g class="building" data-id="qianqing" role="button" tabindex="0" aria-label="查看乾清宫讲解"><rect x="330" y="252" width="100" height="38"/><text x="380" y="276">乾清宫</text></g>
-<g class="building minor" data-id="yangxin" role="button" tabindex="0" aria-label="查看养心殿讲解"><rect x="225" y="305" width="82" height="32"/><text x="266" y="326">养心殿</text></g>
-<g class="building minor" data-id="west-six" role="button" tabindex="0" aria-label="查看西六宫讲解"><rect x="135" y="175" width="78" height="30"/><text x="174" y="195">西六宫</text></g>
-<g class="building minor" data-id="east-six" role="button" tabindex="0" aria-label="查看东六宫讲解"><rect x="547" y="175" width="78" height="30"/><text x="586" y="195">东六宫</text></g>
-<g class="building minor" data-id="cining" role="button" tabindex="0" aria-label="查看慈宁宫讲解"><rect x="135" y="390" width="84" height="32"/><text x="177" y="411">慈宁宫</text></g>
-<g class="building minor" data-id="ning-shou" role="button" tabindex="0" aria-label="查看宁寿宫区讲解"><rect x="540" y="390" width="88" height="32"/><text x="584" y="411">宁寿宫区</text></g>
-<g class="building minor" data-id="wenhua" role="button" tabindex="0" aria-label="查看文华殿讲解"><rect x="540" y="730" width="88" height="32"/><text x="584" y="751">文华殿</text></g>
-<g class="building minor" data-id="wenyuan" role="button" tabindex="0" aria-label="查看文渊阁讲解"><rect x="540" y="775" width="88" height="32"/><text x="584" y="796">文渊阁</text></g>
-<g class="building minor" data-id="wuying" role="button" tabindex="0" aria-label="查看武英殿讲解"><rect x="132" y="730" width="88" height="32"/><text x="176" y="751">武英殿</text></g>
-<g class="building" data-id="baohe" role="button" tabindex="0" aria-label="查看保和殿讲解"><rect x="326" y="730" width="108" height="38"/><text x="380" y="754">保和殿</text></g>
-<g class="building" data-id="zhonghe" role="button" tabindex="0" aria-label="查看中和殿讲解"><rect x="335" y="785" width="90" height="35"/><text x="380" y="808">中和殿</text></g>
-<g class="building" data-id="taihe" role="button" tabindex="0" aria-label="查看太和殿讲解"><rect x="319" y="836" width="122" height="43"/><text x="380" y="863">太和殿</text></g>
-<g class="building" data-id="taihemen" role="button" tabindex="0" aria-label="查看太和门讲解"><rect x="322" y="900" width="116" height="35"/><text x="380" y="923">太和门</text></g>
-<g class="building minor" data-id="jinshui" role="button" tabindex="0" aria-label="查看内金水桥讲解"><rect x="334" y="953" width="92" height="28"/><text x="380" y="972">内金水桥</text></g>
-<g class="building minor" data-id="chonghua" role="button" tabindex="0" aria-label="查看寿康宫讲解"><rect x="135" y="480" width="82" height="30"/><text x="176" y="500">寿康宫</text></g>
-<g class="building minor" data-id="zhai" role="button" tabindex="0" aria-label="查看斋宫讲解"><rect x="548" y="480" width="82" height="30"/><text x="589" y="500">斋宫</text></g>
-<g class="building minor" data-id="fengxian" role="button" tabindex="0" aria-label="查看奉先殿讲解"><rect x="548" y="530" width="82" height="30"/><text x="589" y="550">奉先殿</text></g>
-<g class="building minor" data-id="corner" role="button" tabindex="0" aria-label="查看西北角楼讲解"><rect x="120" y="65" width="64" height="25"/><text x="152" y="82">西北角楼</text></g>
-<g class="building minor" data-id="corner2" role="button" tabindex="0" aria-label="查看东北角楼讲解"><rect x="576" y="65" width="64" height="25"/><text x="608" y="82">东北角楼</text></g>
-<text x="175" y="600" class="zone-label">西路院落</text><text x="530" y="600" class="zone-label">东路院落</text>
-<text x="380" y="1010" text-anchor="middle" class="zone-label">外朝南部</text>
-</svg></div><div class="map-help">点击任意建筑名称查看讲解 · 地图可横向滑动 · 详细比例与开放状态请以故宫官方导览为准</div></div>
+<div class="map-shell"><div class="map-note"><span>北 ↑ 神武门方向</span><span>故宫博物院官方开放区域图 · 点击建筑标记</span></div>
+<div class="official-map-frame">
+<img class="official-map-image" src="https://img.dpm.org.cn/static/themes/image/xf/map3.jpg" alt="故宫博物院官方开放区域平面图" loading="eager">
+<svg class="official-hotspots" viewBox="0 0 582 1024" role="group" aria-label="故宫官方平面图交互标记">
+<g class="building minor" data-id="corner" tabindex="0" role="button" aria-label="西北角楼"><circle cx="27" cy="104" r="15"/><text x="48" y="108">西北角楼</text></g>
+<g class="building minor" data-id="corner2" tabindex="0" role="button" aria-label="东北角楼"><circle cx="550" cy="104" r="15"/><text x="530" y="137" text-anchor="end">东北角楼</text></g>
+<g class="building minor" data-id="imperial-garden" tabindex="0" role="button" aria-label="御花园"><circle cx="291" cy="242" r="16"/><text x="313" y="247">御花园</text></g>
+<g class="building" data-id="kunning" tabindex="0" role="button" aria-label="坤宁宫"><circle cx="291" cy="309" r="14"/><text x="313" y="314">坤宁宫</text></g>
+<g class="building" data-id="jiaotai" tabindex="0" role="button" aria-label="交泰殿"><circle cx="291" cy="350" r="13"/><text x="313" y="355">交泰殿</text></g>
+<g class="building" data-id="qianqing" tabindex="0" role="button" aria-label="乾清宫"><circle cx="291" cy="389" r="15"/><text x="313" y="394">乾清宫</text></g>
+<g class="building minor" data-id="west-six" tabindex="0" role="button" aria-label="西六宫"><circle cx="167" cy="347" r="17"/><text x="190" y="352">西六宫</text></g>
+<g class="building minor" data-id="east-six" tabindex="0" role="button" aria-label="东六宫"><circle cx="422" cy="347" r="17"/><text x="445" y="352">东六宫</text></g>
+<g class="building minor" data-id="yangxin" tabindex="0" role="button" aria-label="养心殿"><circle cx="170" cy="452" r="14"/><text x="192" y="457">养心殿</text></g>
+<g class="building minor" data-id="cining" tabindex="0" role="button" aria-label="慈宁宫"><circle cx="112" cy="557" r="15"/><text x="134" y="562">慈宁宫</text></g>
+<g class="building minor" data-id="chonghua" tabindex="0" role="button" aria-label="寿康宫"><circle cx="112" cy="620" r="15"/><text x="134" y="625">寿康宫</text></g>
+<g class="building minor" data-id="ning-shou" tabindex="0" role="button" aria-label="宁寿宫区"><circle cx="466" cy="558" r="15"/><text x="488" y="563">宁寿宫区</text></g>
+<g class="building minor" data-id="zhai" tabindex="0" role="button" aria-label="斋宫"><circle cx="425" cy="450" r="13"/><text x="447" y="455">斋宫</text></g>
+<g class="building minor" data-id="fengxian" tabindex="0" role="button" aria-label="奉先殿"><circle cx="466" cy="487" r="13"/><text x="488" y="492">奉先殿</text></g>
+<g class="building minor" data-id="wenhua" tabindex="0" role="button" aria-label="文华殿"><circle cx="458" cy="727" r="15"/><text x="480" y="732">文华殿</text></g>
+<g class="building minor" data-id="wenyuan" tabindex="0" role="button" aria-label="文渊阁"><circle cx="458" cy="770" r="13"/><text x="480" y="775">文渊阁</text></g>
+<g class="building minor" data-id="wuying" tabindex="0" role="button" aria-label="武英殿"><circle cx="128" cy="726" r="15"/><text x="150" y="731">武英殿</text></g>
+<g class="building" data-id="baohe" tabindex="0" role="button" aria-label="保和殿"><circle cx="291" cy="545" r="15"/><text x="313" y="550">保和殿</text></g>
+<g class="building" data-id="zhonghe" tabindex="0" role="button" aria-label="中和殿"><circle cx="291" cy="588" r="14"/><text x="313" y="593">中和殿</text></g>
+<g class="building" data-id="taihe" tabindex="0" role="button" aria-label="太和殿"><circle cx="291" cy="631" r="17"/><text x="313" y="636">太和殿</text></g>
+<g class="building" data-id="taihemen" tabindex="0" role="button" aria-label="太和门"><circle cx="291" cy="692" r="14"/><text x="313" y="697">太和门</text></g>
+<g class="building minor" data-id="jinshui" tabindex="0" role="button" aria-label="内金水桥"><circle cx="291" cy="737" r="13"/><text x="313" y="742">内金水桥</text></g>
+</svg></div>
+<div class="map-help">底图采用故宫博物院官网发布的「开放区域平面示意图」。点击彩色标记查看建筑讲解；标记为交互定位点，不改变官方底图。</div>
+<div class="map-credit">底图来源：<a href="https://www.dpm.org.cn/Visit.html" target="_blank" rel="noopener">故宫博物院 · 导览地图</a>。本页为个人学习导览，非官方产品。</div></div>
 </section>
 <section class="section" id="story-section"><div class="section-head"><div><h2>一殿一故事</h2><p>从建筑用途、历史沿革到容易错过的细节。</p></div></div>
 <div class="content-grid"><article class="panel" id="story-panel"><div class="empty">请先在上方地图点击一座宫殿，开启它的故事。</div></article>
@@ -135,7 +125,7 @@ let selected=null;
 const panel=document.getElementById("story-panel"),guestList=document.getElementById("guest-list"),guestLoc=document.getElementById("guest-location"),send=document.getElementById("send");
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function choose(id){const d=stories[id];if(!d){panel.innerHTML='<p class="empty">这座建筑的讲解资料正在补充中。</p>';return}selected=id;document.querySelectorAll(".building").forEach(n=>n.classList.toggle("active",n.dataset.id===id));panel.innerHTML='<h3>'+esc(d.name)+'</h3><div class="meta">'+esc(d.area)+'</div><h4>它曾经做什么？</h4><p>'+esc(d.role)+'</p><h4>历史沿革</h4><p>'+esc(d.history)+'</p><h4>值得留意的细节</h4><p>'+esc(d.detail)+'</p><div class="fact"><b>漫游提示</b><br>'+esc(d.tip)+'</div>'+renderDrama(id);guestLoc.textContent=d.name+" · 专属留言簿";loadMessages(id)}
-document.querySelectorAll(".building").forEach(n=>{const label=n.querySelector("text")?.textContent?.trim()||n.dataset.id;n.setAttribute("role","button");n.setAttribute("tabindex","0");n.setAttribute("aria-label","查看"+label+"讲解");n.addEventListener("click",()=>choose(n.dataset.id));n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(n.dataset.id)}})});
+document.querySelectorAll(".official-hotspots .building").forEach(n=>{const label=n.getAttribute("aria-label")||n.dataset.id;n.addEventListener("click",()=>choose(n.dataset.id));n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose(n.dataset.id)}})});
 const sbUrl="",sbKey="";
 let supabaseClient=null;
 async function setup(){if(!sbUrl||!sbKey)return;try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");supabaseClient=createClient(sbUrl,sbKey);document.getElementById("guest-status").textContent="留言服务已连接。请友善交流，不要发布个人敏感信息。";send.disabled=false;if(selected)loadMessages(selected)}catch(e){document.getElementById("guest-status").textContent="留言服务暂时无法连接，请稍后再试。"}}
