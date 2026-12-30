@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6e1718"><meta name="description" content="一场穿越六百年的紫禁城数字漫游。探索故宫建筑、历史故事与访客留言。">
+<title>紫禁城 · 一场穿越六百年的漫游</title>
+<style>
+:root{--red:#781f20;--deep:#3c1715;--gold:#b58a45;--paper:#f3ead6;--ink:#33271e;--muted:#796b59;--green:#53634d;--line:#d6c6a8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#211715;color:var(--ink);font-family:"Noto Serif SC","Songti SC",SimSun,serif}button,input,textarea{font:inherit}button{cursor:pointer}
+#intro{position:fixed;inset:0;z-index:20;background:#2c1715;display:grid;place-items:center;transition:opacity 1.1s,visibility 1.1s;overflow:hidden}#intro.done{opacity:0;visibility:hidden;pointer-events:none}.intro-frame{width:min(900px,92vw);text-align:center;color:#e8d4a9}.scroll{height:min(62vh,470px);min-height:290px;position:relative;margin:26px auto;background:linear-gradient(90deg,#6a1718,#9a2925 5%,#e8d8b7 8%,#f4e8cc 50%,#e8d8b7 92%,#9a2925 95%,#6a1718);box-shadow:0 20px 70px #0009;transform:scaleY(.025);transform-origin:center;transition:transform 1.7s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center}.scroll:before,.scroll:after{content:"";position:absolute;left:-13px;right:-13px;height:24px;border-radius:12px;background:linear-gradient(#c9a65f,#6f4528,#d6b66e);box-shadow:0 4px 8px #0006}.scroll:before{top:-12px}.scroll:after{bottom:-12px}.scroll.open{transform:scaleY(1)}.scroll-inner{opacity:0;transition:opacity 1s .8s;padding:24px;max-width:90%;text-align:center}.scroll.open .scroll-inner{opacity:1}.seal{color:#8e2924;border:2px solid #8e2924;padding:8px 11px;display:inline-block;transform:rotate(-7deg);font-size:13px;margin-top:20px}.intro-title{font-size:clamp(28px,5vw,48px);letter-spacing:.18em;color:#57372a}.intro-sub{color:#77634b;letter-spacing:.22em}.enter{border:1px solid #c6a96d;background:transparent;color:#ead8ae;padding:12px 30px;letter-spacing:.2em;margin-top:10px}.enter:hover{background:#a77c3b;color:#fff}
+header{background:linear-gradient(110deg,#3b1715,#772020);color:#ead9b7;padding:22px max(5vw,20px);border-bottom:3px solid #b18b4d;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand small{display:block;letter-spacing:.25em;color:#c8ad7b;font-size:10px}.brand strong{font-size:24px;letter-spacing:.18em;font-weight:500}.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a{color:#ead9b7;text-decoration:none;font-size:13px}.nav a:hover{color:#fff}
+main{max-width:1440px;margin:auto;background:var(--paper);min-height:100vh}.hero{padding:48px 6vw 25px;text-align:center;background:radial-gradient(ellipse at center,#fff9e9,#eadfc8)}.eyebrow{letter-spacing:.35em;color:var(--red);font-size:12px}.hero h1{font-size:clamp(30px,5vw,54px);font-weight:500;letter-spacing:.16em;margin:12px 0}.hero p{color:var(--muted);line-height:2;margin:0 auto;max-width:720px}.seal-small{display:inline-block;border:1px solid var(--red);color:var(--red);padding:4px 8px;font-size:11px;margin-top:15px}
+.section{padding:34px clamp(18px,5vw,68px)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}.section-head h2{font-size:25px;font-weight:500;margin:0;letter-spacing:.12em}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#a84936}.dot.green{background:#60734e}.dot.gold{background:#b18b4d}
+.map-shell{background:#e8dcc2;border:1px solid #cbb994;padding:16px;box-shadow:inset 0 0 0 5px #f4ecd9,0 8px 22px #4c32141c;position:relative}.map-note{display:flex;justify-content:space-between;color:#78684f;font-size:11px;margin:0 5px 10px}.map-scroll{overflow:auto}.map{display:block;width:100%;min-width:620px;height:auto;background:#e8dfc9}.map .wall{fill:#b85a43;stroke:#78352b;stroke-width:3}.map .yard{fill:#e9dfc9;stroke:#bda982;stroke-width:1.5}.map .water{fill:none;stroke:#9cb7b0;stroke-width:7;opacity:.8}.map .axis{stroke:#b78a45;stroke-width:2;stroke-dasharray:6 5}.map .building{cursor:pointer;transition:filter .2s,transform .2s;transform-box:fill-box;transform-origin:center}.map .building rect{fill:#a83d32;stroke:#6f211e;stroke-width:1.2;rx:3}.map .building text{fill:#fff4db;font-size:11px;text-anchor:middle;pointer-events:none}.map .building:hover rect,.map .building.active rect{fill:#d19a42;stroke:#6d471d;stroke-width:2}.map .minor rect{fill:#65744f;stroke:#3e503b}.map .garden{fill:#c4cba7;stroke:#8a9b70}.map .zone-label{fill:#8c785a;font-size:13px;letter-spacing:3px}.map .gate{fill:#7b2924;stroke:#54201c}.map .gate-label{fill:#fff1d2;font-size:10px;text-anchor:middle}.map-help{text-align:center;color:#7a6a55;font-size:12px;padding:12px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:22px;align-items:start}.panel{background:#fbf6e9;border:1px solid var(--line);padding:22px;box-shadow:0 5px 18px #50351b0d}.panel h3{margin:0;font-size:25px;font-weight:500;color:var(--red)}.meta{color:#8b7656;font-size:12px;margin:8px 0 16px}.panel h4{font-size:14px;color:#79522c;margin:18px 0 6px}.panel p{line-height:1.9;margin:6px 0;font-size:14px}.fact{border-left:3px solid var(--gold);padding:9px 13px;background:#f3ead7;margin-top:15px;font-size:13px;line-height:1.8}.empty{color:#897c68;font-size:14px;line-height:2}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid #cdbb98;background:transparent;color:#715b3f;padding:7px 12px;font-size:12px}.tab.active{background:var(--red);color:#fff1d2;border-color:var(--red)}
+.guest h3{font-size:19px}.guest-list{max-height:300px;overflow:auto;margin:14px 0}.message{border-bottom:1px solid #e4d8c2;padding:10px 0}.message strong{font-size:13px;color:#78402f}.message time{float:right;font-size:10px;color:#a3947b}.message p{font-size:13px;margin:5px 0;line-height:1.7}.field{width:100%;border:1px solid #d5c5a6;background:#fffdf7;padding:10px;color:var(--ink);outline-color:#a66a42;margin:6px 0}.send{background:var(--red);border:0;color:#fff0d4;padding:10px 18px;margin-top:5px}.send:disabled{opacity:.5;cursor:not-allowed}.tiny{font-size:11px;color:#92836d;line-height:1.7}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.food{border:1px solid var(--line);padding:17px;background:#fbf6e9}.food b{color:#79372d}.food p{font-size:13px;line-height:1.8;color:#6e604e}.food a,.source a{color:#8b4b2f}
+footer{padding:30px 6vw;background:#3c1b18;color:#d9c6a1;font-size:12px;line-height:2}footer a{color:#e4c78e}
+@media(max-width:850px){.content-grid{grid-template-columns:1fr}.food-grid{grid-template-columns:1fr}.nav{display:none}.section-head{display:block}.legend{margin-top:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body>
+<div id="intro"><div class="intro-frame"><div>故宫博物院 · 数字漫游</div><div class="scroll" id="scroll"><div class="scroll-inner"><div class="intro-title">紫禁城</div><div class="intro-sub">一场穿越六百年的漫游</div><div class="seal">宫 · 城 · 人 · 事</div></div></div><button class="enter" id="enter">启卷入宫</button></div></div>
+<main>
+<header><div class="brand"><small>THE PALACE MUSEUM · DIGITAL JOURNEY</small><strong>紫禁城漫游</strong></div><nav class="nav"><a href="#map-section">宫城地图</a><a href="#story-section">建筑讲解</a><a href="#food-section">宫墙外的味道</a><a href="#sources">资料来源</a></nav></header>
+<section class="hero"><div class="eyebrow">六百年宫阙 · 一卷人间史</div><h1>走进紫禁城</h1><p>沿着中轴线由南向北，穿过外朝与内廷。点击地图上的宫殿，听一座建筑讲述自己的故事；也在这里，留下你与故宫相遇的片刻。</p><span class="seal-small">南进 · 北出 · 由午门入</span></section>
+<section class="section" id="map-section"><div class="section-head"><div><h2>宫城平面 · 建筑寻踪</h2><p>示意地图按故宫南北中轴与东西分区绘制；建筑热点为探索入口，非测绘比例图。</p></div><div class="legend"><span><i class="dot"></i>主要建筑</span><span><i class="dot green"></i>宫苑/次要建筑</span><span><i class="dot gold"></i>当前选中</span></div></div>
+<div class="map-shell"><div class="map-note"><span>北 ↑ 神武门方向</span><span>紫禁城 · 上北下南</span></div><div class="map-scroll">
+<svg class="map" viewBox="0 0 760 1120" role="img" aria-label="故宫南北中轴线及东西宫区交互示意地图">
+<rect x="95" y="35" width="570" height="1035" class="wall"/><rect x="111" y="51" width="538" height="1003" class="yard"/>
+<path d="M111 275 H649 M111 635 H649" stroke="#c6b38d" stroke-width="2" stroke-dasharray="4 5"/>
+<path d="M111 65 H649 V1050 H111 Z" class="water"/>
+<path d="M380 70 V1050" class="axis"/>
+<text x="380" y="25" text-anchor="middle" class="zone-label">神武门 · 北</text>
+<text x="380" y="1098" text-anchor="middle" class="zone-label">午门 · 南</text>
+<text x="175" y="92" class="zone-label">西六宫</text><text x="520" y="92" class="zone-label">东六宫</text>
+<text x="380" y="298" text-anchor="middle" class="zone-label">内廷 · 后寝</text><text x="380" y="685" text-anchor="middle" class="zone-label">外朝 · 前朝</text>
+<rect x="345" y="48" width="70" height="22" class="gate"/><text x="380" y="63" class="gate-label">神武门</text>
+<rect x="345" y="1030" width="70" height="25" class="gate"/><text x="380" y="1047" class="gate-label">午门</text>
+<rect x="90" y="535" width="22" height="65" class="gate"/><text x="78" y="570" class="gate-label" transform="rotate(-90 78 570)">西华门</text>
+<rect x="648" y="535" width="22" height="65" class="gate"/><text x="688" y="570" class="gate-label" transform="rotate(90 688 570)">东华门</text>
+<g class="building minor" data-id="imperial-garden" transform="translate(330 95)"><rect width="100" height="38"/><text x="50" y="24">御花园</text></g>
+<g class="building" data-id="kunning" transform="translate(333 160)"><rect width="94" height="35"/><text x="47" y="22">坤宁宫</text></g>
+<g class="building" data-id="jiaotai" transform="translate(337 207)"><rect width="86" height="34"/><text x="43" y="22">交泰殿</text></g>
+<g class="building" data-id="qianqing" transform="translate(330 252)"><rect width="100" height="38"/><text x="50" y="24">乾清宫</text></g>
+<g class="building minor" data-id="yangxin" transform="translate(225 305)"><rect width="82" height="32"/><text x="41" y="21">养心殿</text></g>
+<g class="building minor" data-id="west-six" transform="translate(135 175)"><rect width="78" height="30"/><text x="39" y="20">西六宫</text></g>
+<g class="building minor" data-id="east-six" transform="translate(547 175)"><rect width="78" height="30"/><text x="39" y="20">东六宫</text></g>
+<g class="building minor" data-id="cining" transform="translate(135 390)"><rect width="84" height="32"/><text x="42" y="21">慈宁宫</text></g>
+<g class="building minor" data-id="ning-shou" transform="translate(540 390)"><rect width="88" height="32"/><text x="44" y="21">宁寿宫区</text></g>
+<g class="building minor" data-id="wenhua" transform="translate(540 730)"><rect width="88" height="32"/><text x="44" y="21">文华殿</text></g>
+<g class="building minor" data-id="wenyuan" transform="translate(540 775)"><rect width="88" height="32"/><text x="44" y="21">文渊阁</text></g>
+<g class="building minor" data-id="wuying" transform="translate(132 730)"><rect width="88" height="32"/><text x="44" y="21">武英殿</text></g>
+<g class="building" data-id="baohe" transform="translate(326 730)"><rect width="108" height="38"/><text x="54" y="24">保和殿</text></g>
+<g class="building" data-id="zhonghe" transform="translate(335 785)"><rect width="90" height="35"/><text x="45" y="23">中和殿</text></g>
+<g class="building" data-id="taihe" transform="translate(319 836)"><rect width="122" height="43"/><text x="61" y="27">太和殿</text></g>
+<g class="building" data-id="taihemen" transform="translate(322 900)"><rect width="116" height="35"/><text x="58" y="23">太和门</text></g>
+<g class="building minor" data-id="jinshui" transform="translate(334 953)"><rect width="92" height="28"/><text x="46" y="19">内金水桥</text></g>
+<g class="building minor" data-id="chonghua" transform="translate(135 480)"><rect width="82" height="30"/><text x="41" y="20">寿康宫</text></g>
+<g class="building minor" data-id="zhai" transform="translate(548 480)"><rect width="82" height="30"/><text x="41" y="20">斋宫</text></g>
+<g class="building minor" data-id="fengxian" transform="translate(548 530)"><rect width="82" height="30"/><text x="41" y="20">奉先殿</text></g>
+<g class="building minor" data-id="corner" transform="translate(120 65)"><rect width="64" height="25"/><text x="32" y="17">西北角楼</text></g>
+<g class="building minor" data-id="corner2" transform="translate(576 65)"><rect width="64" height="25"/><text x="32" y="17">东北角楼</text></g>
+<text x="175" y="600" class="zone-label">西路院落</text><text x="530" y="600" class="zone-label">东路院落</text>
+<text x="380" y="1010" text-anchor="middle" class="zone-label">外朝南部</text>
+</svg></div><div class="map-help">点击任意建筑名称查看讲解 · 地图可横向滑动 · 详细比例与开放状态请以故宫官方导览为准</div></div>
+</section>
+<section class="section" id="story-section"><div class="section-head"><div><h2>一殿一故事</h2><p>从建筑用途、历史沿革到容易错过的细节。</p></div></div>
+<div class="content-grid"><article class="panel" id="story-panel"><div class="empty">请先在上方地图点击一座宫殿，开启它的故事。</div></article>
+<aside class="panel guest"><h3>宫墙边的留言簿</h3><div class="meta" id="guest-location">选择一座建筑后，即可在这里留下话语</div><div id="guest-list" class="guest-list"><p class="empty">每座建筑都有自己的留言页。</p></div><form id="guest-form"><input class="field" id="nickname" maxlength="24" placeholder="你的昵称（最多24字）" required><textarea class="field" id="message" rows="3" maxlength="300" placeholder="写下你与这座宫殿的相遇（最多300字）" required></textarea><button class="send" id="send" type="submit" disabled>留下这句话</button><p class="tiny" id="guest-status">留言功能需配置 Supabase 后开放。请勿填写个人敏感信息。</p></form></aside></div>
+</section>
+<section class="section" id="food-section"><div class="section-head"><div><h2>宫墙之外 · 京味寻食</h2><p>故宫周边美食方向建议。店铺营业、菜单与距离可能变化，出发前请核实。</p></div></div>
+<div class="food-grid"><div class="food"><b>景山 / 神武门一带</b><p>结束北线参观后，可向景山前街、地安门一带寻找北京小吃与老字号。适合安排简餐或甜品休息。</p></div><div class="food"><b>东华门 / 王府井一带</b><p>从东华门离开，可前往王府井区域。餐饮选择较集中，适合多人同行、口味不同的情况。</p></div><div class="food"><b>西华门 / 西四一带</b><p>若行程延伸至西侧，可考虑西四及周边胡同餐饮。建议优先查看近期评价与营业时间。</p></div></div>
+</section>
+<section class="section source" id="sources"><div class="section-head"><div><h2>史料与参观信息</h2><p>建筑定位、分区与参观规则以故宫博物院公开资料为准。</p></div></div><p>本网页的地图为便于互动探索的简化示意图，不是官方测绘地图；示意热点不代表全部建筑均对公众开放。建筑介绍持续以官方建筑档案校订。</p><ul><li><a href="https://www.dpm.org.cn/Visit.html" target="_blank" rel="noopener">故宫博物院 · 导览地图、开放区域与参观路线</a></li><li><a href="https://www.dpm.org.cn/explore/buildings/p/1.html" target="_blank" rel="noopener">故宫博物院 · 建筑资料</a></li><li><a href="https://pano.dpm.org.cn/" target="_blank" rel="noopener">全景故宫 · 官方三维场景</a></li><li><a href="https://ticket.dpm.org.cn/" target="_blank" rel="noopener">故宫博物院 · 官方订票</a></li></ul></section>
+<footer>紫禁城数字漫游 · 非故宫博物院官方产品<br>历史信息与当前开放信息请以故宫博物院官方公告为准。地图采用示意布局，不用于导航或测量。</footer>
+</main>
+<script>
+const stories={
+"taihe":{name:"太和殿",area:"外朝中路 · 三大殿",role:"紫禁城中规模最大、等级最高的宫殿建筑，是明清两代举行重大典礼的核心场所。",history:"太和殿始建于明永乐十八年（1420），初称奉天殿，后历经改名与火灾重建，清顺治年间定名太和殿，康熙三十四年（1695）重建。",detail:"留意重檐庑殿顶、殿前丹陛与广场的整体秩序，以及屋脊上的吻兽。太和殿屋脊装饰体现了宫殿建筑严格的等级制度。",tip:"可从太和门方向观察殿宇与广场的轴线关系。殿内外实际开放范围以现场公告为准。"},
+"zhonghe":{name:"中和殿",area:"外朝中路 · 三大殿",role:"皇帝前往太和殿举行大典前休息、演习礼仪，以及接受执事官员行礼的场所。",history:"中和殿位于太和殿与保和殿之间，是三大殿中体量较小的一座，承担典礼流程中的过渡与准备功能。",detail:"注意它平面近方形、四面开门的形制，以及与前后两殿形成的空间序列。",tip:"观察三大殿时，不妨比较三座建筑的体量、屋顶形式和空间位置。"},
+"baohe":{name:"保和殿",area:"外朝中路 · 三大殿",role:"明清时期用途多次变化。清代曾用于除夕宴请外藩、举行殿试等重要活动。",history:"保和殿位于中和殿之后，是外朝三大殿的最后一座。清代殿试等国家礼制活动使它在科举史上具有重要意义。",detail:"留意殿后云龙石雕（丹陛石），其雕刻与尺度体现皇家礼制和工艺水平。",tip:"从中和殿向北看保和殿，可理解三大殿在中轴线上层层递进的布局。"},
+"taihemen":{name:"太和门",area:"外朝中路",role:"外朝正门，也是进入太和殿广场的重要门户。",history:"太和门位于午门以内、太和殿以南，是外朝空间序列中的关键节点。",detail:"留意门前内金水河与石桥，以及门与广场之间的礼仪性空间组织。",tip:"可从桥与门的关系观察宫城如何通过门、院落和殿宇组织空间。"},
+"qianqing":{name:"乾清宫",area:"内廷中路 · 后三宫",role:"明代至清初为皇帝寝宫；雍正帝以后，皇帝寝宫逐渐移至养心殿，乾清宫更多用于举行重要典礼和处理政务。",history:"乾清宫与交泰殿、坤宁宫合称后三宫，是内廷中轴线的核心建筑群。",detail:"殿内“正大光明”匾与清代秘密建储制度相关，是理解清代皇位继承制度的重要线索。",tip:"将乾清宫与太和殿对照：前者属于内廷，后者属于外朝，功能与空间氛围不同。"},
+"jiaotai":{name:"交泰殿",area:"内廷中路 · 后三宫",role:"位于乾清宫与坤宁宫之间，清代用于存放皇帝御玺，并在重要节日接受皇后行礼。",history:"交泰殿是后三宫中居中的一座，名称取“天地交泰”之意。",detail:"可留意殿内陈设与匾额，以及其方形平面和重檐攒尖顶。",tip:"它体量不大，却是理解后三宫礼制关系的重要一站。"},
+"kunning":{name:"坤宁宫",area:"内廷中路 · 后三宫",role:"明代为皇后正宫；清代改造后，东暖阁用于皇帝大婚，西侧保留萨满祭祀相关空间。",history:"坤宁宫与乾清宫相对，分别对应皇帝与皇后的宫寝制度。清代其内部功能发生了明显变化。",detail:"注意建筑内部空间并非单一寝居用途，清代祭祀习俗在这里留下了特殊痕迹。",tip:"了解清代宫廷文化时，可把满族祭祀传统与宫殿空间结合起来看。"},
+"imperial-garden":{name:"御花园",area:"内廷中路 · 后苑",role:"紫禁城内廷北部的宫廷园林，是皇室休憩、游赏与举行部分仪式的空间。",history:"御花园位于坤宁宫以北、神武门以南，园内建筑、古树、山石与道路共同构成宫廷园林。",detail:"留意钦安殿的中轴位置、园内古树与亭台的组合，以及园林空间与严整宫殿轴线的对比。",tip:"慢慢观察园林里的植物、石景和小型建筑，不要只沿主路匆匆通过。"},
+"wenhua":{name:"文华殿",area:"外朝东路",role:"明代曾作为皇太子讲读之所，清代与经筵等文化礼仪活动相关。",history:"文华殿位于外朝东侧建筑群，与外朝中轴线上的大典礼空间形成补充。",detail:"它体现了宫廷政治之外的讲学、典籍与文化活动。",tip:"可与文渊阁一起理解宫廷的文化典藏与教育功能。"},
+"wenyuan":{name:"文渊阁",area:"外朝东路",role:"清代收藏《四库全书》的重要藏书楼之一。",history:"文渊阁是紫禁城内著名的皇家藏书建筑，与乾隆时期编纂《四库全书》的文化工程相关。",detail:"留意黑色琉璃瓦屋顶等建筑特征，藏书楼的建筑设计也与防火观念相关。",tip:"适合从建筑外观思考藏书、防火与皇家典籍保存之间的关系。"},
+"wuying":{name:"武英殿",area:"外朝西路",role:"清代曾设修书处，承担典籍编纂、刊刻与出版等文化事务。",history:"武英殿位于外朝西侧，清代成为宫廷出版事业的重要场所。",detail:"它与文华殿、文渊阁共同展现紫禁城并非只有政治典礼，也有知识生产与文化传播。",tip:"留意其院落布局与外朝中轴线的关系。"},
+"yangxin":{name:"养心殿",area:"内廷西路",role:"自雍正帝起，逐渐成为清代多位皇帝日常居住和处理政务的重要场所。",history:"养心殿位于乾清宫西侧。清代中后期多位皇帝在此居住、理政，慈禧太后垂帘听政也与这里的空间密切相关。",detail:"养心殿体现了皇帝日常起居与国家政务在内廷空间中的交织。",tip:"可结合清代晚期政治史理解其历史意义。"},
+"cining":{name:"慈宁宫",area:"内廷外西路",role:"清代太后、太妃等皇室长辈居住和举行重要活动的宫殿区域。",history:"慈宁宫位于内廷西侧，是理解清代后宫长辈生活与礼仪制度的重要地点。",detail:"留意宫门、前殿与院落的空间层次，以及慈宁宫区域与寿康宫等建筑的关系。",tip:"这里的故事更多关乎皇室长辈的生活与宫廷礼制。"},
+"ning-shou":{name:"宁寿宫区",area:"内廷外东路",role:"乾隆帝为归政后颐养天年而规划营建的宫殿区域，俗称乾隆花园所在区域。",history:"宁寿宫区域包含宫殿、园林及多处精巧空间，反映乾隆晚年对退位生活的设想。",detail:"区域内建筑装饰与园林设计精致，乾隆花园尤以空间曲折、工艺细腻著称。",tip:"部分区域开放情况可能因展览和保护工作变化，参观前请核对官方公告。"},
+"east-six":{name:"东六宫",area:"内廷东路",role:"后妃居住的宫殿群，由景仁宫、承乾宫、钟粹宫、景阳宫、永和宫、延禧宫等组成。",history:"东六宫位于后三宫东侧，是内廷后妃居住空间的重要组成部分。",detail:"六宫各有院落与建筑特色，延禧宫未完成的西洋式建筑常引起访客注意。",tip:"不要把影视剧中的人物居所与真实历史简单对应，具体居住情况需结合史料。"},
+"west-six":{name:"西六宫",area:"内廷西路",role:"后妃居住的宫殿群，包括永寿宫、翊坤宫、储秀宫、启祥宫（太极殿）、长春宫、咸福宫。",history:"西六宫与东六宫分列后三宫两侧，是内廷生活空间的重要组成。",detail:"院落格局相近但历史沿革、陈设和居住人物各有不同。",tip:"可留意宫门匾额、院落尺度和各宫殿之间的联系。"},
+"zhai":{name:"斋宫",area:"内廷东路",role:"皇帝举行祭天等大典前斋戒、静心的场所。",history:"斋宫体现了国家祭祀礼仪对皇帝身心与日常行为的要求。",detail:"斋戒期间的生活规范与普通宫廷起居不同，建筑空间也服务于礼仪需要。",tip:"理解它时可联系古代国家祭祀制度。"},
+"fengxian":{name:"奉先殿",area:"内廷东路",role:"清代皇室祭祀祖先的重要场所。",history:"奉先殿是宫廷祭祖礼仪的重要空间，体现皇室对祖先祭祀的重视。",detail:"其功能与日常寝宫、朝会殿宇不同，核心在于宗庙祭祀。",tip:"参观时可结合清代宗法制度与皇家祭祀礼仪理解。"},
+"寿康宫":{name:"寿康宫",area:"内廷外西路",role:"清代太后、太妃居住的宫殿之一。",history:"寿康宫与慈宁宫区域关系密切，是清代宫廷养老空间的代表。",detail:"可关注宫殿空间如何适应长辈生活与礼仪活动。",tip:"人物故事需注意区分史实记载与影视演绎。"},
+"corner":{name:"西北角楼",area:"城池侍卫区",role:"紫禁城四角角楼之一，兼具城防与建筑装饰意义。",history:"紫禁城四角各建角楼，构成宫城轮廓的重要视觉标志。",detail:"角楼结构复杂，传统俗语以“九梁十八柱七十二条脊”形容其精巧。",tip:"从护城河外侧远观角楼，较容易体会其多层屋顶的轮廓。"},
+"corner2":{name:"东北角楼",area:"城池侍卫区",role:"紫禁城四角角楼之一，兼具城防与建筑装饰意义。",history:"角楼与宫墙、护城河共同构成紫禁城的防御体系。",detail:"复杂的屋顶组合使角楼成为中国古建筑中极具辨识度的建筑。",tip:"可与西北角楼对照观察。"},
+"jinshui":{name:"内金水桥",area:"外朝中路",role:"跨越内金水河的桥梁，是外朝南部空间组织的重要组成部分。",history:"内金水河及其桥梁与宫城礼仪轴线相互配合。",detail:"桥梁、河道和太和门共同构成进入外朝核心区域的空间序列。",tip:"观察桥栏杆与河道走向，理解水系在宫城布局中的作用。"}
+};
+let selected=null;
+const panel=document.getElementById("story-panel"),guestList=document.getElementById("guest-list"),guestLoc=document.getElementById("guest-location"),send=document.getElementById("send");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function choose(id){const d=stories[id];if(!d)return;selected=id;document.querySelectorAll(".building").forEach(n=>n.classList.toggle("active",n.dataset.id===id));panel.innerHTML='<h3>'+esc(d.name)+'</h3><div class="meta">'+esc(d.area)+'</div><h4>它曾经做什么？</h4><p>'+esc(d.role)+'</p><h4>历史沿革</h4><p>'+esc(d.history)+'</p><h4>值得留意的细节</h4><p>'+esc(d.detail)+'</p><div class="fact"><b>漫游提示</b><br>'+esc(d.tip)+'</div>';guestLoc.textContent=d.name+" · 专属留言簿";loadMessages(id)}
+document.querySelectorAll(".building").forEach(n=>n.addEventListener("click",()=>choose(n.dataset.id)));
+const sbUrl="",sbKey="";
+let supabaseClient=null;
+async function setup(){if(!sbUrl||!sbKey)return;try{const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");supabaseClient=createClient(sbUrl,sbKey);document.getElementById("guest-status").textContent="留言服务已连接。请友善交流，不要发布个人敏感信息。";send.disabled=false;if(selected)loadMessages(selected)}catch(e){document.getElementById("guest-status").textContent="留言服务暂时无法连接，请稍后再试。"}}
+async function loadMessages(id){if(!supabaseClient){guestList.innerHTML='<p class="empty">留言板已预留。网站管理员完成 Supabase 配置后，所有访客即可共享此处留言。</p>';return}guestList.innerHTML='<p class="empty">正在读取留言……</p>';const {data,error}=await supabaseClient.from("palace_messages").select("nickname,content,created_at").eq("building_id",id).order("created_at",{ascending:false}).limit(40);if(error){guestList.innerHTML='<p class="empty">暂时无法读取留言，请稍后再试。</p>';return}guestList.innerHTML=data.length?data.map(m=>'<div class="message"><strong>'+esc(m.nickname)+'</strong><time>'+new Date(m.created_at).toLocaleString("zh-CN",{dateStyle:"short",timeStyle:"short"})+'</time><p>'+esc(m.content)+'</p></div>').join(""):'<p class="empty">这里还没有留言。成为第一个留下故事的人吧。</p>'}
+document.getElementById("guest-form").addEventListener("submit",async e=>{e.preventDefault();if(!selected||!supabaseClient)return;const nickname=document.getElementById("nickname").value.trim(),content=document.getElementById("message").value.trim();if(!nickname||!content)return;send.disabled=true;const {error}=await supabaseClient.from("palace_messages").insert({building_id:selected,nickname,content});send.disabled=false;if(error){document.getElementById("guest-status").textContent="发表失败，请稍后再试。";return}document.getElementById("message").value="";document.getElementById("guest-status").textContent="留言已发表。感谢你留下这段记忆。";loadMessages(selected)});
+setup();
+const intro=document.getElementById("intro"),scroll=document.getElementById("scroll");setTimeout(()=>scroll.classList.add("open"),250);document.getElementById("enter").addEventListener("click",()=>intro.classList.add("done"));setTimeout(()=>{if(!intro.classList.contains("done"))intro.classList.add("done")},9000);
+</script></body></html>
